@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-15",
+ "day_number": 1,
+ "status": "fallback",
+ "note": {
+  "title_ar": "غيمة صامتة اليوم",
+  "note_ar": "العظمى 28 والصغرى 19 درجة. الشروق 06:50 والغروب 17:40. القمر تربيع أول.",
+  "title_en": "Ghaymah is quiet today",
+  "note_en": "High 28°C, low 19°C. Sunrise 06:50, sunset 17:40. Moon: First quarter."
+ },
+ "data": {
+  "place": "Makkah, near the Kaaba",
+  "weather": {
+   "temp_max_c": 28,
+   "temp_min_c": 19,
+   "feels_like_max_c": 28,
+   "hottest_window": "11:00-17:00",
+   "uv_index_max": 6,
+   "rain_chance_pct": 0,
+   "wind_max_kmh": 14,
+   "sunrise": "06:50",
+   "sunset": "17:40"
+  },
+  "sky": {
+   "date": "2026-12-15",
+   "weekday_en": "Tuesday",
+   "hijri": {
+    "day": 6,
+    "month": 7,
+    "year": 1448,
+    "month_name_ar": "رجب",
+    "month_name_en": "Rajab",
+    "calendar": "Umm al-Qura (calculated)"
+   },
+   "moon": {
+    "illumination_pct": 36,
+    "age_days": 6.7,
+    "phase_ar": "تربيع أول",
+    "phase_en": "First quarter",
+    "next_full_moon": "2026-12-24",
+    "next_conjunction": "2027-01-07"
+   },
+   "planets_visible_8pm": [
+    {
+     "en": "Saturn",
+     "ar": "زحل",
+     "altitude_deg": 67,
+     "magnitude": 0.8
+    }
+   ],
+   "kaaba_zenith_next": {
+    "date": "2027-05-28",
+    "time_local": "12:17",
+    "sun_altitude_deg": 89.97,
+    "days_left": 164
+   }
+  }
+ }
+}

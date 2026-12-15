@@ -1,0 +1,19 @@
+{
+ "runs": [
+  {
+   "run_utc": "2026-12-15T20:49:56+00:00",
+   "date": "2026-12-15",
+   "model": "claude-haiku-5-5",
+   "attempts": 2,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "cost_usd": 0.0,
+   "problems": [
+    "try 1: writer: no JSON in reply",
+    "try 2: writer: no JSON in reply"
+   ],
+   "status": "fallback"
+  }
+ ],
+ "born": "2026-12-15"
+}
