@@ -1,0 +1,3 @@
+anthropic>=0.40
+ephem>=4.1
+hijridate>=2.5
