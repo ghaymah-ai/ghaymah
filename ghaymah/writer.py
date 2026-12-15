@@ -26,6 +26,14 @@ Reply with JSON only, no other text:
 {"title_ar": "...", "note_ar": "...", "title_en": "...", "note_en": "..."}"""
 
 
+class DraftError(Exception):
+    """The model replied, but the reply was unusable. Carries usage so the cost is still logged."""
+
+    def __init__(self, message: str, usage: dict):
+        super().__init__(message)
+        self.usage = usage
+
+
 def _parse(text: str) -> dict:
     match = re.search(r"\{.*\}", text, re.S)
     if not match:
@@ -47,14 +55,18 @@ def write_note(data: dict, feedback: list[str] | None = None) -> tuple[dict, dic
     client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from the environment
     msg = client.messages.create(
         model=config.MODEL,
-        max_tokens=800,
+        max_tokens=4000,  # Haiku 5.5 may think before answering; thinking uses this budget too
         system=SYSTEM,
         messages=[{"role": "user", "content": user}],
     )
     text = "".join(b.text for b in msg.content if b.type == "text")
     cost = (msg.usage.input_tokens * config.PRICE_IN_PER_MTOK + msg.usage.output_tokens * config.PRICE_OUT_PER_MTOK) / 1_000_000
     usage = {"input_tokens": msg.usage.input_tokens, "output_tokens": msg.usage.output_tokens, "cost_usd": round(cost, 6)}
-    return _parse(text), usage
+    try:
+        return _parse(text), usage
+    except Exception as exc:
+        kinds = ",".join(b.type for b in msg.content) or "none"
+        raise DraftError(f"{exc} (stop_reason={msg.stop_reason}, blocks={kinds}, text={text[:80]!r})", usage) from exc
 
 
 def _mock(data: dict) -> dict:
