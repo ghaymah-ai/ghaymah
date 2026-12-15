@@ -1,12 +1,12 @@
 {
  "date": "2026-12-15",
  "day_number": 1,
- "status": "fallback",
+ "status": "ok",
  "note": {
-  "title_ar": "غيمة صامتة اليوم",
-  "note_ar": "العظمى 28 والصغرى 19 درجة. الشروق 06:50 والغروب 17:40. القمر تربيع أول.",
-  "title_en": "Ghaymah is quiet today",
-  "note_en": "High 28°C, low 19°C. Sunrise 06:50, sunset 17:40. Moon: First quarter."
+  "title_ar": "سماء مكة في السادس من رجب",
+  "note_ar": "من موقعي فوق مكة، سماءٌ صافية بلا مطر، والحرارة بين 19 و28 درجة. اشربوا الماء واطلبوا الظل خاصة بين 11:00 و17:00. القمر في التربيع الأول بإضاءة 36%، وزحل يلمع عالياً عند الثامنة مساءً، وأنا أراقب المدينة الهادئة تحتي.",
+  "title_en": "Makkah's Sky on the 6th of Rajab",
+  "note_en": "From my place above Makkah, the sky is clear with no rain, and temperatures range from 19 to 28°C. Drink water and seek shade, especially between 11:00 and 17:00. The moon is at first quarter, 36% lit, and Saturn shines high at 8 PM. I watch the calm city below as the evening settles."
  },
  "data": {
   "place": "Makkah, near the Kaaba",
