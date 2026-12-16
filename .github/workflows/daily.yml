@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 3 * * *"   # 06:17 Makkah time, every day
   workflow_dispatch:        # "Run workflow" button for manual tests
+    inputs:
+      force_diary:
+        description: "Write the weekly diary now, even if today is not Friday"
+        type: boolean
+        default: false
 
 permissions:
   contents: read            # default for everything
@@ -32,6 +37,7 @@ jobs:
       - name: Observe, write, check, publish
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GHAYMAH_FORCE_DIARY: ${{ inputs.force_diary && '1' || '' }}
         run: python -m ghaymah.main
 
       - name: Commit today's page

@@ -1,0 +1,112 @@
+name: Ghaymah weekly self-improvement
+
+on:
+  schedule:
+    - cron: "0 7 * * 5"     # Friday 10:00 Makkah time
+  workflow_dispatch:         # "Run workflow" button for manual tests
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ghaymah-evolve
+  cancel-in-progress: false
+
+jobs:
+  # Job 1: the AI proposes a change and the tests check it. This job cannot write to the repository,
+  # and the API key is given only to the one step that talks to Claude, never to the tests.
+  propose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      status: ${{ steps.evolve.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # the proposed code is tested here; it gets no token
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Ask Ghaymah for one small improvement
+        id: evolve
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EVOLVE_META: ${{ runner.temp }}/evolve-meta.json
+        run: python -m ghaymah.evolve
+
+      - name: Show the proposed change
+        run: git diff --stat && git diff
+
+      - name: Run all tests on the changed code (no secrets here)
+        run: python -m unittest discover tests -v
+
+      - name: Save the change as a patch
+        run: |
+          git add -A ghaymah data/evolve.json
+          git diff --cached > "$RUNNER_TEMP/evolve.patch"
+          cp "$RUNNER_TEMP/evolve-meta.json" "$RUNNER_TEMP/meta.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evolve
+          path: |
+            ${{ runner.temp }}/evolve.patch
+            ${{ runner.temp }}/meta.json
+
+  # Job 2: plain code (no AI, no API key) opens the Pull Request, or records a skipped week.
+  publish:
+    needs: propose
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: evolve
+          path: ${{ runner.temp }}/evolve
+
+      - name: Apply the tested patch
+        run: git apply "$RUNNER_TEMP/evolve/evolve.patch"
+
+      - name: Open a Pull Request, or record the week in the history
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ needs.propose.outputs.status }}
+          AUTO_MERGE: ${{ vars.EVOLVE_AUTO_MERGE }}
+        run: |
+          git config user.name "Ghaymah"
+          git config user.email "ghaymah-ai@users.noreply.github.com"
+          META="$RUNNER_TEMP/evolve/meta.json"
+          DAY=$(jq -r .date "$META")
+          if [ "$STATUS" != "proposed" ]; then
+            # Only the history file may change in a week without a proposal
+            if [ -n "$(git status --porcelain | awk '{print $2}' | grep -v '^data/evolve.json$')" ]; then echo "Unexpected files changed"; exit 1; fi
+            git add data/evolve.json
+            git diff --cached --quiet && exit 0
+            git commit -m "Ghaymah self-improvement: $STATUS ($DAY)"
+            git push
+            exit 0
+          fi
+          BRANCH="evolve/$DAY-${{ github.run_id }}"
+          git checkout -b "$BRANCH"
+          git add -A ghaymah data/evolve.json
+          git commit -m "Ghaymah improves itself: $(jq -r .title_en "$META")"
+          git push origin "$BRANCH"
+          BODY=$(jq -r '"**" + .title_ar + "**\n\n" + .title_en + "\n\n" + .why + "\n\n---\nProposed by Ghaymah (" + .model + "), checked by `ghaymah/evolve.py` rules and the test suite. Cost: $" + (.cost_usd|tostring)' "$META")
+          NUM=$(gh api "repos/${{ github.repository }}/pulls" -f title="غيمة تطوّر نفسها: $(jq -r .title_ar "$META")" \
+                -f head="$BRANCH" -f base="${{ github.event.repository.default_branch }}" -f body="$BODY" --jq .number)
+          echo "Opened PR #$NUM"
+          if [ "$AUTO_MERGE" = "true" ]; then
+            gh api -X PUT "repos/${{ github.repository }}/pulls/$NUM/merge" -f merge_method=squash
+            echo "Merged automatically (EVOLVE_AUTO_MERGE=true)"
+          fi
