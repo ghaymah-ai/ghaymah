@@ -49,6 +49,10 @@ def run() -> int:
             for k in ("input_tokens", "output_tokens", "cost_usd"):
                 run_log[k] += usage[k]
             problems = guard.check(draft, data)
+        except writer.DraftError as exc:
+            for k in ("input_tokens", "output_tokens", "cost_usd"):
+                run_log[k] += exc.usage[k]
+            problems = [f"writer: {exc}"]
         except Exception as exc:
             problems = [f"writer: {exc}"]
         if not problems:

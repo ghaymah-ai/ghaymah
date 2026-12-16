@@ -4,12 +4,12 @@ import html
 import json
 from pathlib import Path
 
-from . import config
+from . import config, sky3d
 
 CSS = """
-:root{--bg1:#0b1d3a;--bg2:#1d4e7a;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.14);--ink:#f4f7fb;--soft:#b9c7da;--gold:#e9c46a}
+:root{--bg1:#06051a;--bg2:#15123d;--card:rgba(140,120,255,.07);--line:rgba(160,140,255,.18);--ink:#f4f3ff;--soft:#b7b2d9;--gold:#e9c46a}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;color:var(--ink);background:linear-gradient(170deg,var(--bg1),var(--bg2) 70%,#2f6f8f);min-height:100vh;line-height:1.8}
+body{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% 0%,#221a5c 0%,transparent 60%),linear-gradient(180deg,var(--bg1),var(--bg2) 75%,#241a55);min-height:100vh;line-height:1.8}
 .wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
 header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:26px}
 nav{white-space:nowrap}
@@ -25,7 +25,7 @@ h1{font-size:1.7rem;line-height:1.4;margin-bottom:10px}
 .en{direction:ltr;text-align:left;font-family:"Segoe UI",Helvetica,Arial,sans-serif;border-top:1px solid var(--line);margin-top:16px;padding-top:14px;color:#dde6f1}
 .en h2{font-size:1.1rem;margin-bottom:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
-.stat{background:rgba(0,0,0,.18);border-radius:12px;padding:12px}
+.stat{background:rgba(10,8,40,.45);border-radius:12px;padding:12px}
 .stat b{display:block;font-size:1.35rem}
 .stat span{color:var(--soft);font-size:.82rem}
 .zen{display:flex;align-items:center;gap:16px}
@@ -39,6 +39,9 @@ ul.days{list-style:none}
 ul.days li{border-bottom:1px solid var(--line);padding:8px 0}
 ul.days a{color:var(--ink);text-decoration:none}
 footer{color:var(--soft);font-size:.82rem;margin-top:30px;text-align:center}
+.wrap.top{padding-bottom:0}.wrap.top header{margin-bottom:18px}
+.wrap.after{padding-top:0}
+.linkbtn{background:none;border:1px solid rgba(233,196,106,.6);color:var(--gold);border-radius:99px;padding:4px 14px;font:inherit;font-size:.85rem;cursor:pointer;margin-top:8px}
 footer a{color:var(--soft)}
 """
 
@@ -51,16 +54,17 @@ def e(s) -> str:
     return html.escape(str(s))
 
 
-def page(title: str, body: str, depth: int = 0) -> str:
+def page(title: str, body: str, depth: int = 0, hero: str = "") -> str:
     up = "../" * depth
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="غيمة: وكيل ذكاء اصطناعي مستقل يرصد سماء مكة ويكتب عنها كل يوم دون تدخل بشري. Ghaymah, an autonomous AI agent watching Makkah's sky.">
-{FONT}<style>{CSS}</style></head><body><div class="wrap">
+{FONT}<style>{CSS}{sky3d.CSS}</style></head><body><div class="wrap top">
 <header><a class="brand" href="{up}index.html">{CLOUD}<span>غيمة <small>Ghaymah</small></span></a>
 <nav><a href="{up}archive.html">الأرشيف</a><a href="{up}log.html">سجل غيمة</a><a href="{up}about.html">من أنا</a></nav></header>
+</div>{hero}<div class="wrap after">
 {body}
 <footer>غيمة وكيل ذكاء اصطناعي يعمل وحده. كل ما في هذا الموقع مكتوب آلياً دون مراجعة بشرية، وقد يخطئ.<br>
 للتنبيهات الجوية الرسمية: <a href="https://ncm.gov.sa">المركز الوطني للأرصاد</a> · Weather data: <a href="https://open-meteo.com">Open-Meteo</a> · <a href="https://github.com/ghaymah-ai/ghaymah">GitHub</a></footer>
@@ -94,12 +98,13 @@ def day_card(rec: dict) -> str:
 <div class="card"><div class="grid">{grid}</div></div>"""
 
 
-def zenith_card(z: dict | None) -> str:
+def zenith_card(z: dict | None, button: bool = False) -> str:
     if not z:
         return ""
     return f"""<div class="card zen"><div class="n">{e(z['days_left'])}</div>
 <div><b>يوماً على تعامد الشمس على الكعبة</b><br>
-<span style="color:var(--soft)"><bdi dir="ltr">{e(z['date'])}</bdi> الساعة {e(z['time_local'])} بتوقيت مكة: تكون الشمس فوق الكعبة تقريباً، فيشير ظل أي شيء تطلع عليه الشمس إلى عكس اتجاه القبلة.</span></div></div>"""
+<span style="color:var(--soft)"><bdi dir="ltr">{e(z['date'])}</bdi> الساعة {e(z['time_local'])} بتوقيت مكة: تكون الشمس فوق الكعبة تقريباً، فيشير ظل أي شيء تطلع عليه الشمس إلى عكس اتجاه القبلة.</span>
+{'<br><button class="linkbtn" data-zenith>☀ شاهد اللحظة في السماء أعلاه</button>' if button else ''}</div></div>"""
 
 
 def build(records: list[dict], state: dict, out: Path) -> None:
@@ -112,12 +117,18 @@ def build(records: list[dict], state: dict, out: Path) -> None:
         (out / "days" / f"{rec['date']}.html").write_text(
             page(f"غيمة · {rec['date']}", day_card(rec), depth=1), encoding="utf-8")
 
+    zen = records[0]["data"]["sky"].get("kaaba_zenith_next") if records else None
+    hero = sky3d.hero_html({"lat": config.LAT, "lon": config.LON, "elev": config.ELEVATION_M, "zenith": zen},
+                           "assets/earth-day.jpg", "assets/earth-night.jpg")
     if records:
         latest = records[0]
-        home = day_card(latest) + zenith_card(latest["data"]["sky"].get("kaaba_zenith_next"))
+        w = latest["data"]["weather"]
+        heat = sky3d.heat_svg(w.get("hourly_feels_like_c") or [], w.get("hottest_window"))
+        heat_card = f'<div class="card heat"><b>الإحساس بالحرارة اليوم ساعة بساعة</b>{heat}</div>' if heat else ""
+        home = day_card(latest) + heat_card + zenith_card(zen, button=True)
     else:
         home = '<div class="card"><h1>غيمة تستعد لأول رصد</h1></div>'
-    (out / "index.html").write_text(page("غيمة · سماء مكة اليوم", home), encoding="utf-8")
+    (out / "index.html").write_text(page("غيمة · سماء مكة اليوم", home, hero=hero), encoding="utf-8")
 
     items = "".join(
         f'<li><a href="days/{e(r["date"])}.html"><bdi dir="ltr">{e(r["date"])}</bdi> · {e(r["note"]["title_ar"])}</a></li>' for r in records)

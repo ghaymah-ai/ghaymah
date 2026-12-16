@@ -44,4 +44,5 @@ def get_weather() -> dict:
         "wind_max_kmh": round(d["wind_speed_10m_max"][0]),
         "sunrise": _hhmm(d["sunrise"][0]),
         "sunset": _hhmm(d["sunset"][0]),
+        "hourly_feels_like_c": [round(v) for v in temps if v is not None][:24],
     }
