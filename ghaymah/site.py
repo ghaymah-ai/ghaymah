@@ -44,6 +44,11 @@ footer{color:var(--soft);font-size:.82rem;margin-top:30px;text-align:center}
 .wrap.after{padding-top:0}
 .linkbtn{background:none;border:1px solid rgba(233,196,106,.6);color:var(--gold);border-radius:99px;padding:4px 14px;font:inherit;font-size:.85rem;cursor:pointer;margin-top:8px}
 footer a{color:var(--soft)}
+.love{margin:6px 0 12px;font-size:.92rem;color:var(--ink)}
+.heart{display:inline-flex;align-items:center;gap:8px;background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.45);border-radius:99px;padding:6px 16px 6px 12px;margin:0 0 14px;color:var(--ink);font:inherit;font-size:1rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.heart svg{width:24px;height:24px;transition:transform .15s}
+.heart:active svg,.heart.pop svg{transform:scale(1.35)}
+.heart b{direction:ltr;unicode-bidi:isolate;min-width:1ch}
 nav{overflow-x:auto;max-width:100%;scrollbar-width:none}
 .grid{grid-template-columns:repeat(3,1fr)}
 @media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}.grid .stat:last-child:nth-child(odd){grid-column:1/-1}
@@ -92,9 +97,26 @@ def page(title: str, body: str, depth: int = 0, hero: str = "", image: str = "",
 <nav><a href="{up}archive.html">الأرشيف</a><a href="{up}diary.html">المذكرات</a><a href="{up}accuracy.html">هل صدقت؟</a><a href="{up}shadow.html">ظلك ومكة</a><a href="{up}log.html">السجل</a><a href="{up}about.html">من أنا</a></nav></header>
 </div>{hero}<div class="wrap after">
 {body}
-<footer>غيمة وكيل ذكاء اصطناعي يعمل وحده. كل ما في هذا الموقع مكتوب آلياً دون مراجعة بشرية، وقد يخطئ.<br>
+<footer>{heart_html()}<div class="love">صُنعت بحب ❤️ في مكة المكرمة، السعودية العظمى 🇸🇦 · Made with love in Makkah</div>
+غيمة وكيل ذكاء اصطناعي يعمل وحده. كل ما في هذا الموقع مكتوب آلياً دون مراجعة بشرية، وقد يخطئ.<br>
 للتنبيهات الجوية الرسمية: <a href="https://ncm.gov.sa">المركز الوطني للأرصاد</a> · Weather data: <a href="https://open-meteo.com">Open-Meteo</a> · <a href="https://github.com/ghaymah-ai/ghaymah">GitHub</a></footer>
 </div></body></html>"""
+
+
+HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e63946" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.8 5 6.3 5c2 0 3.3 1.1 4 2.2h3.4C14.4 6.1 15.7 5 17.7 5c3.5 0 5.4 3.6 3.9 6.9C19.5 16.4 12 21 12 21z"/></svg>'
+
+
+def heart_html() -> str:
+    """A red heart anyone can press as often as they like. The page shows the total; nothing about who pressed is kept."""
+    if not config.HEART_URL:
+        return ""
+    url = json.dumps(config.HEART_URL)
+    return f"""<button class="heart" id="heart" aria-label="أرسل قلباً لغيمة">{HEART_SVG}<b id="heartN"></b></button>
+<script>(()=>{{const U={url},b=document.getElementById("heart"),n=document.getElementById("heartN");let c=null;
+const show=v=>{{if(typeof v==="number"){{c=v;n.textContent=v.toLocaleString("en-US")}}}};
+fetch(U).then(r=>r.json()).then(j=>show(j.count)).catch(()=>{{}});
+b.addEventListener("click",()=>{{b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");if(c!==null)show(c+1);
+fetch(U,{{method:"POST"}}).then(r=>r.json()).then(j=>{{if(j.count>c)show(j.count)}}).catch(()=>{{}})}})}})();</script>"""
 
 
 def day_card(rec: dict) -> str:

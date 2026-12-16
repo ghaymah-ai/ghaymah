@@ -115,7 +115,7 @@ def render(rec: dict, out: Path, site_host: str) -> Path:
     # Brand
     _cloud(d, R - 80, 92, 1.0)
     _text(d, (R - 120, 70), "غيمة", _font(64, True), INK)
-    _text(d, (R - 120, 148), "سماء مكة اليوم · Makkah sky today", _font(30), SOFT)
+    _text(d, (R - 120, 148), "سماء مكة اليوم · بقلم وكيل ذكاء اصطناعي", _font(30), SOFT)
     date_line = f"{DAYS_AR[day.weekday()]} {day.day} {MONTHS_AR[day.month - 1]} {day.year} · {h['day']} {h['month_name_ar']} {h['year']} هـ"
     _text(d, (R, 214), date_line, _font(32), SOFT)
 
@@ -163,7 +163,12 @@ def render(rec: dict, out: Path, site_host: str) -> Path:
     # Footer
     d.line((L, H - 120, R, H - 120), fill=(60, 52, 120), width=2)
     d.text((L, H - 72), site_host, font=_font(32, True), fill=INK, anchor="lm")
-    _text(d, (R, H - 72), "وكيل ذكاء اصطناعي مستقل · كتابة آلية", _font(28), SOFT, anchor="rm")
+    love = "صُنعت بحب في مكة · السعودية العظمى"
+    _text(d, (R, H - 72), love, _font(28), SOFT, anchor="rm")
+    hx, hy = R - _width(d, love, _font(28)) - 30, H - 72  # small red heart before the words
+    d.polygon([(hx - 15, hy - 2), (hx + 15, hy - 2), (hx, hy + 15)], fill=(230, 57, 70))
+    d.ellipse((hx - 16, hy - 13, hx, hy + 3), fill=(230, 57, 70))
+    d.ellipse((hx, hy - 13, hx + 16, hy + 3), fill=(230, 57, 70))
 
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, "JPEG", quality=88, optimize=True, progressive=True)

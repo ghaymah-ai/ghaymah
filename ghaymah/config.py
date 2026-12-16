@@ -37,3 +37,7 @@ EVOLVE_PRICE_OUT_PER_MTOK = 10.00
 # Only these files may be changed by Ghaymah. Its rules, safety checks and workflows are never on this list.
 EVOLVE_ALLOWED_FILES = ["ghaymah/site.py", "ghaymah/card.py"]
 EVOLVE_MAX_CHANGED_LINES = 60
+
+# Heart button: an anonymous counter kept by a tiny PHP file on the owner's own hosting (server/heart.php).
+# It stores one number and nothing about who pressed. Set to "" to hide the heart.
+HEART_URL = "https://makkahcloud.com/heart.php"
