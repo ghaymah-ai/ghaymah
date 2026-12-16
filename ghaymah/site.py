@@ -265,7 +265,7 @@ def build(records: list[dict], state: dict, out: Path, diaries: list[dict] | Non
     (out / "index.html").write_text(page("غيمة · سماء مكة اليوم", home, hero=hero, image=image, path=""), encoding="utf-8")
 
     items = "".join(
-        f'<li><a href="days/{e(r["date"])}.html"><bdi dir="ltr">{e(r["date"])}</bdi> · {e(r["note"]["title_ar"])}</a></li>' for r in records)
+        f'<li><a href="days/{e(r["date"])}.html"><bdi dir="ltr">{e(r["date"])}</bdi> · {e(r["note"]["title_ar"])}</a> <span class="muted">· العظمى <bdi dir="ltr">{e(r["data"]["weather"]["temp_max_c"])}°</bdi></span></li>' for r in records)
     (out / "archive.html").write_text(
         page("غيمة · الأرشيف", f'<div class="card"><h1>الأرشيف</h1><ul class="days">{items}</ul></div>', path="archive.html"), encoding="utf-8")
 
