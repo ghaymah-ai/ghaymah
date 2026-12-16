@@ -39,7 +39,7 @@ def _allowed_numbers(data: dict) -> set[float]:
     return allowed
 
 
-def check(note: dict, data: dict) -> list[str]:
+def check(note: dict, data: dict, max_words: int = MAX_WORDS) -> list[str]:
     """Return a list of problems. Empty list means the note may be published."""
     problems = []
     for key in ("title_ar", "note_ar", "title_en", "note_en"):
@@ -59,7 +59,7 @@ def check(note: dict, data: dict) -> list[str]:
         for n in _numbers_in(text):
             if not any(abs(n - a) < 0.051 for a in allowed):
                 problems.append(f"{key}: number {n:g} is not in today's data")
-        if key.startswith("note") and len(text.split()) > MAX_WORDS:
+        if key.startswith("note") and len(text.split()) > max_words:
             problems.append(f"{key}: too long ({len(text.split())} words)")
         if "<" in text or "http" in low:
             problems.append(f"{key}: contains markup or a link")

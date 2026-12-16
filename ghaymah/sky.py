@@ -80,6 +80,32 @@ def next_kaaba_zenith(today: date) -> dict | None:
     return None
 
 
+def shadow_to_makkah_next(today: date) -> dict | None:
+    """Next moment the sun stands over the point on Earth opposite Makkah (twice a year).
+    Then the shadow of anything the sun shines on points toward Makkah."""
+    obs = ephem.Observer()
+    obs.lat, obs.lon = str(-config.LAT), str(config.LON - 180)
+    obs.pressure = 0
+    sun = ephem.Sun()
+    start = ephem.Date(_utc_for_local(today, 0))
+    rows = []
+    for i in range(-1, 400):
+        obs.date = start + i
+        t = obs.next_transit(sun)
+        obs.date = t
+        sun.compute(obs)
+        rows.append((t, float(sun.alt) * 180 / 3.141592653589793))
+    for i in range(1, len(rows) - 1):
+        t, alt = rows[i]
+        if alt > 89.0 and alt >= rows[i - 1][1] and alt >= rows[i + 1][1]:
+            local = _local(t)
+            if local.date() < today:
+                continue
+            return {"utc": t.datetime().strftime("%Y-%m-%dT%H:%MZ"), "date_makkah": local.date().isoformat(),
+                    "time_makkah": local.strftime("%H:%M"), "days_left": (local.date() - today).days}
+    return None
+
+
 def get_sky(today: date) -> dict:
     obs = _observer()
 
@@ -123,4 +149,5 @@ def get_sky(today: date) -> dict:
         },
         "planets_visible_8pm": visible,
         "kaaba_zenith_next": next_kaaba_zenith(today),
+        "shadow_to_makkah_next": shadow_to_makkah_next(today),
     }

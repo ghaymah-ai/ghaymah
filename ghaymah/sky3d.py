@@ -29,8 +29,8 @@ CSS = """
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:12px;font-size:.95rem;color:rgba(255,255,255,.85)}
 .chips span b{margin-inline-start:4px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px;vertical-align:middle;box-shadow:0 0 8px currentColor}
-.legend{position:absolute;right:20px;top:46px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-size:.72rem;color:rgba(255,255,255,.6);pointer-events:none}
-.hint{position:absolute;top:18px;right:20px;font-size:.75rem;color:rgba(255,255,255,.55);pointer-events:none}
+.legend{position:absolute;left:24px;top:104px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-size:.72rem;color:rgba(255,255,255,.6);pointer-events:none}
+.hint{position:absolute;bottom:18px;left:24px;font-size:.75rem;color:rgba(255,255,255,.55);pointer-events:none}
 .overhead{position:absolute;top:18px;left:50%;transform:translateX(-50%);color:#e9c46a;font-weight:700;background:rgba(6,5,26,.6);border:1px solid rgba(233,196,106,.5);padding:5px 16px;border-radius:99px;pointer-events:none;display:none}
 .hud{padding:12px 18px 14px;background:#0a0922;border-top:1px solid rgba(140,120,255,.15);display:flex;flex-direction:column;gap:8px}
 .hud .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -39,7 +39,13 @@ CSS = """
 .hud button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:5px 14px;font:inherit;font-size:.85rem;cursor:pointer}
 .hud button:hover{background:rgba(255,255,255,.18)}
 .hud button.gold{border-color:rgba(233,196,106,.7);color:#e9c46a}
-@media (max-width:700px){.overhead{top:auto;bottom:150px;font-size:.85rem}.clock .t{font-size:1.8rem}.legend,.hint{display:none}.chips{font-size:.82rem;gap:4px 14px}.big{bottom:12px}}
+.wx{position:absolute;top:16px;right:20px;text-align:right;pointer-events:none;background:rgba(6,5,26,.45);border:1px solid rgba(160,140,255,.22);border-radius:16px;padding:10px 14px;backdrop-filter:blur(4px);min-width:120px}
+.wx .t{direction:ltr;text-align:right;font-size:2.4rem;font-weight:700;line-height:1;color:#fff}
+.wx .l{font-size:.78rem;color:rgba(255,255,255,.7);margin-top:4px}
+.wx .r{display:flex;flex-direction:column;gap:2px;margin-top:8px;font-size:.82rem;color:rgba(255,255,255,.88)}
+.wx .r b{direction:ltr;unicode-bidi:isolate}
+.wx .hi{color:#f4a261}.wx .lo{color:#8ecae6}
+@media (max-width:700px){.wx{top:12px;right:12px;padding:8px 11px;min-width:0;max-width:47vw}.clock .dt{max-width:44vw;text-align:right;direction:rtl}.wx .t{font-size:1.9rem}.wx .r{font-size:.74rem}.clock{top:14px;left:14px}.overhead{top:auto;bottom:150px;font-size:.85rem}.clock .t{font-size:1.8rem}.legend,.hint{display:none}.chips{font-size:.82rem;gap:4px 14px}.big{bottom:12px}}
 .no3d .hero{display:none}
 .heat svg{width:100%;height:auto;display:block}
 """
@@ -62,6 +68,7 @@ def hero_html(cfg: dict, day_url: str, night_url: str) -> str:
     return f"""<section class="hero" id="hero" aria-label="الأرض ومكة الآن، تفاعلية">
 <div class="stage" id="stage"><canvas id="sky"></canvas><div id="labels"></div>
 <div class="clock"><div class="t" id="clk">--:--</div><div class="dt" id="dt"></div></div>
+<div class="wx" id="wx" hidden><div class="t" id="wxT">--</div><div class="l" id="wxL"></div><div class="r" id="wxR"></div></div>
 <div class="hint" id="hint">اسحب لتدوير الأرض · Drag to spin the Earth</div>
 <div class="overhead" id="overhead">☀ الشمس عمودية فوق مكة الآن تقريباً</div>
 <div class="big"><div class="n" id="bigN">--</div><div class="s" id="bigS"></div><div class="chips" id="chips"></div></div>
@@ -271,6 +278,19 @@ function update() {
   ];
   $("chips").innerHTML = chips.join("");
   $("overhead").style.display = hz.altitude > 85 ? "block" : "none";
+  weather(key, l.getUTCHours());
+}
+
+// ---------- today's weather over the globe (from Ghaymah's morning record) ----------
+function weather(key, hour) {
+  const w = G.wx; if (!w) return;
+  $("wx").hidden = false;
+  const hv = key === w.date && w.hourly ? w.hourly[hour] : undefined, has = typeof hv === "number";
+  $("wxT").textContent = (has ? hv : w.max) + "°";
+  $("wxL").innerHTML = has ? `الإحساس بالحرارة <bdi dir="ltr">${String(hour).padStart(2, "0")}:00</bdi>` : `عظمى يوم <bdi dir="ltr">${w.date}</bdi>`;
+  $("wxR").innerHTML = `<span>العظمى <b class="hi">${w.max}°</b> · الصغرى <b class="lo">${w.min}°</b></span>` +
+    `<span>المطر <b>${w.rain}%</b> · الرياح <b>${w.wind}</b> كم/س</span>` +
+    `<span>الأشعة فوق البنفسجية <b>${w.uv}</b></span>`;
 }
 
 function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.setViewOffset(w, h, 0, h * (mobile ? .11 : .09), w, h); camera.updateProjectionMatrix(); }
@@ -328,7 +348,7 @@ def heat_svg(hourly: list, window: str | None) -> str:
     ticks = "".join(
         f'<text x="{xs[i]:.1f}" y="{h - 8}" fill="#b9c7da" font-size="11" text-anchor="middle">{i:02d}</text>' for i in range(0, len(xs), 3))
     imax = hourly.index(max(hourly))
-    peak = f'<circle cx="{xs[imax]:.1f}" cy="{ys[imax]:.1f}" r="4" fill="#e9c46a"/><text x="{xs[imax]:.1f}" y="{ys[imax] - 10:.1f}" fill="#fff" font-size="13" text-anchor="middle">{max(hourly)}°</text>'
+    peak = f'<circle cx="{xs[imax]:.1f}" cy="{ys[imax]:.1f}" r="4" fill="#e9c46a"/><text x="{xs[imax]:.1f}" y="{ys[imax] - 10:.1f}" class="pk" fill="#fff" font-size="13" text-anchor="middle">{max(hourly)}°</text>'
     return (f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="منحنى الإحساس بالحرارة خلال اليوم" style="direction:ltr">'
             f'<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e76f51" stop-opacity=".55"/><stop offset="1" stop-color="#e76f51" stop-opacity="0"/></linearGradient></defs>'
             f'{band}<polygon points="{area}" fill="url(#hg)"/><polyline points="{pts}" fill="none" stroke="#f4a261" stroke-width="2.5" stroke-linejoin="round"/>{peak}{ticks}</svg>')
