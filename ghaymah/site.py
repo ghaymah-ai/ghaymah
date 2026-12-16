@@ -48,6 +48,8 @@ footer a{color:var(--soft)}
 .heart{display:inline-flex;align-items:center;gap:8px;background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.45);border-radius:99px;padding:6px 16px 6px 12px;margin:0 0 14px;color:var(--ink);font:inherit;font-size:1rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .heart svg{width:24px;height:24px;transition:transform .15s}
 .heart:active svg,.heart.pop svg{transform:scale(1.35)}
+.heart.top{margin:0;padding:4px 14px 4px 10px;font-size:.95rem}
+@media (max-width:560px){.heart.top{margin-inline-start:auto}}
 .heart b{direction:ltr;unicode-bidi:isolate;min-width:1ch}
 nav{overflow-x:auto;max-width:100%;scrollbar-width:none}
 .grid{grid-template-columns:repeat(3,1fr)}
@@ -78,7 +80,7 @@ def e(s) -> str:
     return html.escape(str(s))
 
 
-def page(title: str, body: str, depth: int = 0, hero: str = "", image: str = "", path: str = "") -> str:
+def page(title: str, body: str, depth: int = 0, hero: str = "", image: str = "", path: str = "", heart_top: bool = False) -> str:
     up = "../" * depth
     og = (f'<meta property="og:title" content="{e(title)}"><meta property="og:type" content="website">'
           f'<meta property="og:url" content="{e(config.SITE_URL)}/{e(path)}">'
@@ -93,11 +95,11 @@ def page(title: str, body: str, depth: int = 0, hero: str = "", image: str = "",
 <meta name="description" content="غيمة: وكيل ذكاء اصطناعي مستقل يرصد سماء مكة ويكتب عنها كل يوم دون تدخل بشري. Ghaymah, an autonomous AI agent watching Makkah's sky.">
 {og}
 {FONT}<style>{CSS}{sky3d.CSS}</style></head><body><div class="wrap top">
-<header><a class="brand" href="{up}index.html">{CLOUD}<span>غيمة <small>Ghaymah</small></span></a>
+<header><a class="brand" href="{up}index.html">{CLOUD}<span>غيمة <small>Ghaymah</small></span></a>{heart_html(top=True) if heart_top else ""}
 <nav><a href="{up}archive.html">الأرشيف</a><a href="{up}diary.html">المذكرات</a><a href="{up}accuracy.html">هل صدقت؟</a><a href="{up}shadow.html">ظلك ومكة</a><a href="{up}log.html">السجل</a><a href="{up}about.html">من أنا</a></nav></header>
 </div>{hero}<div class="wrap after">
 {body}
-<footer>{heart_html()}<div class="love">صُنعت بحب ❤️ في مكة المكرمة، السعودية العظمى 🇸🇦 · Made with love in Makkah</div>
+<footer>{"" if heart_top else heart_html()}<div class="love">صُنعت بحب ❤️ في مكة المكرمة، السعودية العظمى 🇸🇦 · Made with love in Makkah</div>
 غيمة وكيل ذكاء اصطناعي يعمل وحده. كل ما في هذا الموقع مكتوب آلياً دون مراجعة بشرية، وقد يخطئ.<br>
 للتنبيهات الجوية الرسمية: <a href="https://ncm.gov.sa">المركز الوطني للأرصاد</a> · Weather data: <a href="https://open-meteo.com">Open-Meteo</a> · <a href="https://github.com/ghaymah-ai/ghaymah">GitHub</a></footer>
 </div></body></html>"""
@@ -106,12 +108,13 @@ def page(title: str, body: str, depth: int = 0, hero: str = "", image: str = "",
 HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e63946" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.8 5 6.3 5c2 0 3.3 1.1 4 2.2h3.4C14.4 6.1 15.7 5 17.7 5c3.5 0 5.4 3.6 3.9 6.9C19.5 16.4 12 21 12 21z"/></svg>'
 
 
-def heart_html() -> str:
+def heart_html(top: bool = False) -> str:
     """A red heart anyone can press as often as they like. The page shows the total; nothing about who pressed is kept."""
     if not config.HEART_URL:
         return ""
     url = json.dumps(config.HEART_URL)
-    return f"""<button class="heart" id="heart" aria-label="أرسل قلباً لغيمة">{HEART_SVG}<b id="heartN"></b></button>
+    cls = "heart top" if top else "heart"
+    return f"""<button class="{cls}" id="heart" aria-label="أرسل قلباً لغيمة">{HEART_SVG}<b id="heartN"></b></button>
 <script>(()=>{{const U={url},b=document.getElementById("heart"),n=document.getElementById("heartN");let c=null;
 const show=v=>{{if(typeof v==="number"){{c=v;n.textContent=v.toLocaleString("en-US")}}}};
 fetch(U).then(r=>r.json()).then(j=>show(j.count)).catch(()=>{{}});
@@ -284,7 +287,7 @@ def build(records: list[dict], state: dict, out: Path, diaries: list[dict] | Non
                 + zenith_card(zen, button=True) + shadow_teaser(latest["data"]["sky"]) + diary_teaser + SHARE_JS)
     else:
         home = '<div class="card"><h1>غيمة تستعد لأول رصد</h1></div>'
-    (out / "index.html").write_text(page("غيمة · سماء مكة اليوم", home, hero=hero, image=image, path=""), encoding="utf-8")
+    (out / "index.html").write_text(page("غيمة · سماء مكة اليوم", home, hero=hero, image=image, path="", heart_top=True), encoding="utf-8")
 
     items = "".join(
         f'<li><a href="days/{e(r["date"])}.html"><bdi dir="ltr">{e(r["date"])}</bdi> · {e(r["note"]["title_ar"])}</a> <span class="muted">· العظمى <bdi dir="ltr">{e(r["data"]["weather"]["temp_max_c"])}°</bdi></span></li>' for r in records)

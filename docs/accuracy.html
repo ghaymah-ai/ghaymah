@@ -45,6 +45,8 @@ footer a{color:var(--soft)}
 .heart{display:inline-flex;align-items:center;gap:8px;background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.45);border-radius:99px;padding:6px 16px 6px 12px;margin:0 0 14px;color:var(--ink);font:inherit;font-size:1rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .heart svg{width:24px;height:24px;transition:transform .15s}
 .heart:active svg,.heart.pop svg{transform:scale(1.35)}
+.heart.top{margin:0;padding:4px 14px 4px 10px;font-size:.95rem}
+@media (max-width:560px){.heart.top{margin-inline-start:auto}}
 .heart b{direction:ltr;unicode-bidi:isolate;min-width:1ch}
 nav{overflow-x:auto;max-width:100%;scrollbar-width:none}
 .grid{grid-template-columns:repeat(3,1fr)}
