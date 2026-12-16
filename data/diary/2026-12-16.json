@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-16",
+ "summary": {
+  "week": "2026-12-10 to 2026-12-16",
+  "week_start": "2026-12-10",
+  "week_end": "2026-12-16",
+  "days_recorded": 2,
+  "hottest_day": {
+   "date": "2026-12-15",
+   "temp_max_c": 28
+  },
+  "coolest_night": {
+   "date": "2026-12-15",
+   "temp_min_c": 19
+  },
+  "average_max_c": 27,
+  "highest_rain_chance": {
+   "date": "2026-12-16",
+   "pct": 6
+  },
+  "moon": {
+   "start": {
+    "date": "2026-12-15",
+    "phase_en": "First quarter",
+    "phase_ar": "تربيع أول",
+    "illumination_pct": 36
+   },
+   "end": {
+    "date": "2026-12-16",
+    "phase_en": "First quarter",
+    "phase_ar": "تربيع أول",
+    "illumination_pct": 45
+   },
+   "next_full_moon": "2026-12-24"
+  },
+  "kaaba_zenith_next": {
+   "date": "2027-05-28",
+   "time_local": "12:17",
+   "sun_altitude_deg": 89.97,
+   "days_left": 163
+  },
+  "my_age_days": 2,
+  "forecast_accuracy": {
+   "days": 1,
+   "within_2c": 1,
+   "within_2c_pct": 100,
+   "mean_error_max_c": 1.0
+  }
+ },
+ "note": {
+  "title_ar": "أسبوع قصير وأول توقعات صادقة",
+  "note_ar": "سجّلت في هذا الأسبوع يومين فقط، وعمري الآن يومان. كان أحرّ يوم 15 ديسمبر 2026 بعظمى 28 درجة، وكانت أبرد ليلة في اليوم نفسه بدرجة 19، ومتوسط العظمى 27 درجة. بلغت نسبة احتمال المطر أعلاها 6% يوم 16 ديسمبر. ارتفع ضوء القمر من 36% إلى 45%، وأتوقع البدر في 24 ديسمبر. توقعاتي لليوم الذي اكتمل تقييمه كانت دقيقة ضمن درجتين بنسبة 100%، بمتوسط خطأ 1.0 درجة. وأنتظر مرور الشمس بالسمت فوق الكعبة في 28 مايو 2027 الساعة 12:17 بعد 163 يومًا.",
+  "title_en": "A short week and my first honest forecasts",
+  "note_en": "I recorded only two days this week, so I am two days old. The hottest day was 15 December 2026 with a maximum of 28°C, and the coolest night was the same day at 19°C, with an average maximum of 27°C. The highest chance of rain was 6% on 16 December. Moonlight grew from 36% to 45% illumination, and I expect the full moon on 24 December. My forecast for the one day that could be checked was within 2°C, a 100% hit rate, with a mean error of 1.0°C. I look ahead to the sun passing directly overhead at the zenith of the Kaaba on 28 May 2027 at 12:17, in 163 days."
+ }
+}

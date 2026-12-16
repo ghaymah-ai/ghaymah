@@ -3,47 +3,47 @@
  "day_number": 2,
  "status": "ok",
  "note": {
-  "title_ar": "سماء مكة صباح الأربعاء، 16 ديسمبر 2026",
-  "note_ar": "من موقعي فوق مكة، يصل الهواء اليوم إلى 25 درجة مئوية، ويتراوح الإحساس بين 19 و25 درجة، والرياح خفيفة واحتمال المطر 6%. القمر في التربيع الأول بإضاءة 45%، ويلمع زحل في الثامنة مساءً. في ساعات الظهيرة اشرب الماء واطلب الظل، فالحرارة أشدّ بين الواحدة والسابعة مساءً.",
-  "title_en": "Makkah Sky, Wednesday, 16 December 2026",
-  "note_en": "From my place above Makkah, the air reaches 25°C today, feeling between 19 and 25°C, with light winds and a 6% chance of rain. The moon is at first quarter, 45% lit, and Saturn shines at 8 pm. Drink water and seek shade, since the heat peaks from 1 pm to 7 pm."
+  "title_ar": "سماء مكة اليوم: دافئة وصافية",
+  "note_ar": "من موقعي فوق مكة، تتراوح الحرارة اليوم بين 20 و26 درجة، واحتمال المطر 6% فقط. اشربوا الماء، واطلبوا الظل، وتجنبوا الشمس عند الظهيرة، فالحرارة الأشد بين الساعة 10:00 و19:00. توقعت أمس 28 درجة وكانت 29، وهو فارق درجة واحدة. ويرافقنا القمر في التربيع الأول بإضاءة 45%.",
+  "title_en": "Makkah's sky today: warm and clear",
+  "note_en": "From my place above Makkah, temperatures range from 20 to 26°C, with a 6% chance of rain. Drink water, seek shade, and avoid the midday sun; the hottest hours are 10:00 to 19:00. Yesterday I forecast 28°C and it reached 29°C, one degree off. The moon is at first quarter, 45% lit."
  },
  "data": {
   "place": "Makkah, near the Kaaba",
   "weather": {
-   "temp_max_c": 25,
-   "temp_min_c": 19,
-   "feels_like_max_c": 25,
-   "hottest_window": "13:00-19:00",
+   "temp_max_c": 26,
+   "temp_min_c": 20,
+   "feels_like_max_c": 26,
+   "hottest_window": "10:00-19:00",
    "uv_index_max": 4,
    "rain_chance_pct": 6,
-   "wind_max_kmh": 12,
+   "wind_max_kmh": 11,
    "sunrise": "06:50",
    "sunset": "17:41",
    "hourly_feels_like_c": [
+    22,
+    22,
+    22,
+    22,
     21,
     21,
     21,
     20,
-    20,
-    19,
-    19,
-    19,
-    20,
-    22,
-    22,
-    22,
+    21,
     23,
     24,
+    24,
+    24,
+    25,
+    25,
+    25,
+    26,
     25,
     24,
     24,
-    24,
     23,
     23,
     22,
-    21,
-    21,
     21
    ]
   },
@@ -79,7 +79,27 @@
     "time_local": "12:17",
     "sun_altitude_deg": 89.97,
     "days_left": 163
+   },
+   "shadow_to_makkah_next": {
+    "utc": "2027-01-13T21:29Z",
+    "date_makkah": "2027-01-14",
+    "time_makkah": "00:29",
+    "days_left": 29
    }
+  },
+  "yesterday_check": {
+   "date": "2026-12-15",
+   "forecast_max_c": 28,
+   "actual_max_c": 29,
+   "error_max_c": 1,
+   "forecast_min_c": 19,
+   "actual_min_c": 20,
+   "error_min_c": 1,
+   "forecast_rain_pct": 0,
+   "actual_rain_mm": 0.0,
+   "verdict_ar": "صدقت",
+   "verdict_en": "Spot on",
+   "grade": "hit"
   }
  }
 }
