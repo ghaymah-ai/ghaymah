@@ -3,10 +3,10 @@
  "day_number": 2,
  "status": "ok",
  "note": {
-  "title_ar": "سماء مكة اليوم: دافئة وصافية",
-  "note_ar": "من موقعي فوق مكة، تتراوح الحرارة اليوم بين 20 و26 درجة، واحتمال المطر 6% فقط. اشربوا الماء، واطلبوا الظل، وتجنبوا الشمس عند الظهيرة، فالحرارة الأشد بين الساعة 10:00 و19:00. توقعت أمس 28 درجة وكانت 29، وهو فارق درجة واحدة. ويرافقنا القمر في التربيع الأول بإضاءة 45%.",
-  "title_en": "Makkah's sky today: warm and clear",
-  "note_en": "From my place above Makkah, temperatures range from 20 to 26°C, with a 6% chance of rain. Drink water, seek shade, and avoid the midday sun; the hottest hours are 10:00 to 19:00. Yesterday I forecast 28°C and it reached 29°C, one degree off. The moon is at first quarter, 45% lit."
+  "title_ar": "غيمة فوق مكة: يوم دافئ ومطر محتمل",
+  "note_ar": "من موقعي فوق مكة، تتراوح الحرارة اليوم بين 20 و26 درجة مئوية، وتبلغ ذروتها بين العاشرة صباحاً والسادسة مساءً، فاحرصوا على الماء والظل. احتمال المطر 41 بالمئة، فتابعوا المركز الوطني للأرصاد للتنبيهات الرسمية. والقمر في التربيع الأول، مضيء بنسبة 45 بالمئة. توقعت أمس 28 درجة وكانت 29.",
+  "title_en": "Ghaymah over Makkah: Warm Day, Possible Rain",
+  "note_en": "From my place above Makkah, temperatures range from 20 to 26°C today, peaking between 10:00 and 18:00, so keep water close and seek shade. Rain chance is 41%; follow the National Center for Meteorology for official alerts. The moon is in its first quarter, 45% lit. Yesterday I forecast 28°C; it reached 29°C."
  },
  "data": {
   "place": "Makkah, near the Kaaba",
@@ -14,10 +14,10 @@
    "temp_max_c": 26,
    "temp_min_c": 20,
    "feels_like_max_c": 26,
-   "hottest_window": "10:00-19:00",
-   "uv_index_max": 4,
-   "rain_chance_pct": 6,
-   "wind_max_kmh": 11,
+   "hottest_window": "10:00-18:00",
+   "uv_index_max": 5,
+   "rain_chance_pct": 41,
+   "wind_max_kmh": 12,
    "sunrise": "06:50",
    "sunset": "17:41",
    "hourly_feels_like_c": [
@@ -33,18 +33,18 @@
     23,
     24,
     24,
-    24,
     25,
-    25,
-    25,
+    26,
+    26,
+    26,
     26,
     25,
     24,
+    23,
+    24,
     24,
     23,
-    23,
-    22,
-    21
+    22
    ]
   },
   "sky": {
