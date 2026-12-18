@@ -66,6 +66,9 @@ nav{overflow-x:auto;max-width:100%;scrollbar-width:none}
 .verdict{display:inline-block;border-radius:99px;padding:2px 12px;font-size:.85rem;font-weight:700}
 .v-hit{background:rgba(143,214,148,.15);color:#8fd694}.v-near{background:rgba(233,196,106,.15);color:var(--gold)}.v-miss{background:rgba(242,139,130,.15);color:#f28b82}
 .muted{color:var(--soft);font-size:.88rem}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--gold)}
+.bar.v-hit i{background:#8fd694}.bar.v-miss i{background:#f28b82}
 .entry{border-bottom:1px solid var(--line);padding:6px 0 18px;margin-bottom:14px}
 .entry:last-child{border:0;margin:0}
 .more{color:var(--gold);text-decoration:none;font-size:.9rem}
@@ -186,6 +189,7 @@ def accuracy_card(rec: dict, acc: dict) -> str:
     return f"""<div class="card"><b>هل صدقت أمس؟</b> <span class="verdict v-{e(c['grade'])}">{e(c['verdict_ar'])}</span>
 <div class="acc"><div class="stat"><b>{e(c['forecast_max_c'])}° ← {e(c['actual_max_c'])}°</b><span>العظمى: توقعت ← حدث</span></div>
 <div class="stat"><b>{e(c['forecast_min_c'])}° ← {e(c['actual_min_c'])}°</b><span>الصغرى: توقعت ← حدث</span></div></div>
+<div class="bar v-{e(c['grade'])}" role="img" aria-label="{e(c['verdict_ar'])}"><i style="width:{max(8, 100 - min(abs(c['actual_max_c'] - c['forecast_max_c']), 5) * 20)}%"></i></div>
 {overall}<a class="more" href="accuracy.html">سجل المصداقية كاملاً ←</a></div>"""
 
 
