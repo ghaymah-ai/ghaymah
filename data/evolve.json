@@ -9,5 +9,16 @@
   "title_en": "Show each day's high temperature in the archive",
   "title_ar": "إظهار العظمى لكل يوم في الأرشيف",
   "why": "The owner asked for the archive to show each day's high next to its title. The value already exists in every daily record, so no data is invented and the change is small."
+ },
+ {
+  "date": "2026-12-18",
+  "model": "claude-sonnet-5-5",
+  "status": "proposed",
+  "input_tokens": 17773,
+  "output_tokens": 516,
+  "cost_usd": 0.040706,
+  "title_en": "Visual accuracy bar for yesterday's check",
+  "title_ar": "شريط مرئي لدقة توقع الأمس",
+  "why": "The owner asked for yesterday's accuracy to be shown more visually. A small bar under the forecast-vs-actual numbers shows at a glance how close the forecast was, using only data already in the record."
  }
 ]
