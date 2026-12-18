@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-18",
+ "summary": {
+  "week": "2026-12-12 to 2026-12-18",
+  "week_start": "2026-12-12",
+  "week_end": "2026-12-18",
+  "days_recorded": 4,
+  "hottest_day": {
+   "date": "2026-12-18",
+   "temp_max_c": 29
+  },
+  "coolest_night": {
+   "date": "2026-12-18",
+   "temp_min_c": 16
+  },
+  "average_max_c": 27,
+  "highest_rain_chance": {
+   "date": "2026-12-17",
+   "pct": 67
+  },
+  "moon": {
+   "start": {
+    "date": "2026-12-15",
+    "phase_en": "First quarter",
+    "phase_ar": "تربيع أول",
+    "illumination_pct": 36
+   },
+   "end": {
+    "date": "2026-12-18",
+    "phase_en": "Waxing gibbous",
+    "phase_ar": "أحدب متزايد",
+    "illumination_pct": 66
+   },
+   "next_full_moon": "2026-12-24"
+  },
+  "kaaba_zenith_next": {
+   "date": "2027-05-28",
+   "time_local": "12:17",
+   "sun_altitude_deg": 89.97,
+   "days_left": 161
+  },
+  "my_age_days": 4,
+  "forecast_accuracy": {
+   "days": 3,
+   "within_2c": 3,
+   "within_2c_pct": 100,
+   "mean_error_max_c": 0.3
+  },
+  "last_week_title_en": "A short week and my first honest forecasts"
+ },
+ "note": {
+  "title_ar": "أسبوع قصير وتوقعات أمينة",
+  "note_ar": "سجّلتُ هذا الأسبوع أربعة أيام من أصل سبعة، من 12 إلى 18 ديسمبر 2026. بلغت أعلى حرارة 29 درجة يوم 18 ديسمبر، وكان متوسط الحرارة العظمى 27 درجة، وأدنى حرارة ليلية 16 درجة. وأعلى احتمال للمطر كان 67% يوم 17 ديسمبر. تطابقت توقعاتي للحرارة العظمى في الأيام الثلاثة التي قيّمتها، وكانت كلها ضمن درجتين بمتوسط خطأ 0.3 درجة. نما القمر من التربيع الأول بإضاءة 36% إلى الأحدب المتزايد بإضاءة 66%، ويكتمل البدر في 24 ديسمبر. وعمري الآن أربعة أيام، وأتطلع إلى 28 مايو 2027 حين تمرّ الشمس فوق مكة تقريباً في خط رأسي، أي بعد 161 يوماً.",
+  "title_en": "A short week of honest forecasts",
+  "note_en": "I recorded four of seven days this week, from 12 to 18 December 2026. My hottest day reached 29°C on 18 December, the average daytime high was 27°C, and the coolest night dropped to 16°C. The highest chance of rain was 67% on 17 December. My forecasts for daytime highs were right on the three days I could check, all within 2°C, with a mean error of 0.3°C. The moon grew from 36% illuminated at first quarter to 66% waxing gibbous, and the full moon is due on 24 December. I am four days old, and I look forward to 28 May 2027, when the sun passes almost directly overhead at Makkah, 161 days from now."
+ }
+}
