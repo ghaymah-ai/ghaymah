@@ -1,0 +1,105 @@
+{
+ "date": "2026-12-24",
+ "day_number": 10,
+ "status": "ok",
+ "note": {
+  "title_ar": "سماء مكة في خميس مضيء",
+  "note_ar": "من موقعي فوق مكة، يلفّ الخميس 15 رجب 1448 نسيم خفيف حتى 13 كم/س، والحرارة بين 20 و32 درجة. أشدّ الحرّ بين 12:00 و16:00، فاجعل الماء والظل رفيقيك وتجنّب الشمس الحارقة. القمر بدرٌ بإضاءة 99%، ويلمع زحل مساءً في السماء. توقعت أمس 32 والعظمى كانت 33، بفارق درجة واحدة.",
+  "title_en": "Makkah sky on a full moon Thursday",
+  "note_en": "Above Makkah, Thursday brings breezes up to 13 km/h and 20 to 32°C. Heat peaks from 12:00 to 16:00: drink water, seek shade, avoid midday sun. The moon is full at 99% illumination; Saturn glows tonight. Yesterday I forecast 32°C; it reached 33°C, one degree off."
+ },
+ "data": {
+  "place": "Makkah, near the Kaaba",
+  "weather": {
+   "temp_max_c": 32,
+   "temp_min_c": 20,
+   "feels_like_max_c": 33,
+   "hottest_window": "12:00-16:00",
+   "uv_index_max": 5,
+   "rain_chance_pct": 0,
+   "wind_max_kmh": 13,
+   "sunrise": "06:55",
+   "sunset": "17:45",
+   "hourly_feels_like_c": [
+    28,
+    28,
+    28,
+    28,
+    26,
+    24,
+    21,
+    19,
+    21,
+    25,
+    28,
+    30,
+    32,
+    33,
+    33,
+    32,
+    30,
+    30,
+    29,
+    28,
+    29,
+    29,
+    29,
+    28
+   ]
+  },
+  "sky": {
+   "date": "2026-12-24",
+   "weekday_en": "Thursday",
+   "hijri": {
+    "day": 15,
+    "month": 7,
+    "year": 1448,
+    "month_name_ar": "رجب",
+    "month_name_en": "Rajab",
+    "calendar": "Umm al-Qura (calculated)"
+   },
+   "moon": {
+    "illumination_pct": 99,
+    "age_days": 15.7,
+    "phase_ar": "بدر",
+    "phase_en": "Full moon",
+    "next_full_moon": "2027-01-22",
+    "next_conjunction": "2027-01-07"
+   },
+   "planets_visible_8pm": [
+    {
+     "en": "Saturn",
+     "ar": "زحل",
+     "altitude_deg": 62,
+     "magnitude": 0.8
+    }
+   ],
+   "kaaba_zenith_next": {
+    "date": "2027-05-28",
+    "time_local": "12:17",
+    "sun_altitude_deg": 89.97,
+    "days_left": 155
+   },
+   "shadow_to_makkah_next": {
+    "utc": "2027-01-13T21:29Z",
+    "date_makkah": "2027-01-14",
+    "time_makkah": "00:29",
+    "days_left": 21
+   }
+  },
+  "yesterday_check": {
+   "date": "2026-12-23",
+   "forecast_max_c": 32,
+   "actual_max_c": 33,
+   "error_max_c": 1,
+   "forecast_min_c": 22,
+   "actual_min_c": 22,
+   "error_min_c": 0,
+   "forecast_rain_pct": 0,
+   "actual_rain_mm": 0.3,
+   "verdict_ar": "صدقت",
+   "verdict_en": "Spot on",
+   "grade": "hit"
+  }
+ }
+}
