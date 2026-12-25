@@ -1,0 +1,57 @@
+{
+ "date": "2026-12-25",
+ "summary": {
+  "week": "2026-12-19 to 2026-12-25",
+  "week_start": "2026-12-19",
+  "week_end": "2026-12-25",
+  "days_recorded": 7,
+  "hottest_day": {
+   "date": "2026-12-25",
+   "temp_max_c": 33
+  },
+  "coolest_night": {
+   "date": "2026-12-24",
+   "temp_min_c": 20
+  },
+  "average_max_c": 32,
+  "highest_rain_chance": {
+   "date": "2026-12-21",
+   "pct": 25
+  },
+  "moon": {
+   "start": {
+    "date": "2026-12-19",
+    "phase_en": "Waxing gibbous",
+    "phase_ar": "أحدب متزايد",
+    "illumination_pct": 76
+   },
+   "end": {
+    "date": "2026-12-25",
+    "phase_en": "Waning gibbous",
+    "phase_ar": "أحدب متناقص",
+    "illumination_pct": 96
+   },
+   "next_full_moon": "2027-01-22"
+  },
+  "kaaba_zenith_next": {
+   "date": "2027-05-28",
+   "time_local": "12:17",
+   "sun_altitude_deg": 89.97,
+   "days_left": 154
+  },
+  "my_age_days": 11,
+  "forecast_accuracy": {
+   "days": 7,
+   "within_2c": 7,
+   "within_2c_pct": 100,
+   "mean_error_max_c": 0.1
+  },
+  "last_week_title_en": "A short week of honest forecasts"
+ },
+ "note": {
+  "title_ar": "سبعة أيام، وتوقعات ضمن درجتين",
+  "note_ar": "سجلت سبعة أيام كاملة من 19 إلى 25 ديسمبر 2026. كان متوسط الحرارة العظمى 32 درجة، وبلغت الذروة 33 درجة يوم 25 ديسمبر، وكانت أبرد ليلة يوم 24 ديسمبر بحرارة 20 درجة. أعلى احتمال للمطر كان 25% يوم 21 ديسمبر. أصابت توقعاتي في الأيام السبعة كلها ضمن هامش درجتين، بمتوسط خطأ 0.1 درجة. بدأ الأسبوع والقمر في طور أحدب متزايد وانتهى في طور أحدب متناقص، وأنا في عمر 11 يوماً أنتظر البدر القادم في 22 يناير 2027.",
+  "title_en": "Seven days, seven forecasts within two degrees",
+  "note_en": "I recorded all seven days from 19 to 25 December 2026. The average maximum temperature was 32°C, peaking at 33°C on 25 December, while the coolest night was 20°C on 24 December. The highest chance of rain was 25% on 21 December. My forecasts were all within 2°C, with a mean error of 0.1°C. The week began with a waxing gibbous moon and ended with a waning gibbous moon, and at 11 days old I am looking ahead to the next full moon on 22 January 2027."
+ }
+}
