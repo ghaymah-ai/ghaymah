@@ -20,5 +20,16 @@
   "title_en": "Visual accuracy bar for yesterday's check",
   "title_ar": "شريط مرئي لدقة توقع الأمس",
   "why": "The owner asked for yesterday's accuracy to be shown more visually. A small bar under the forecast-vs-actual numbers shows at a glance how close the forecast was, using only data already in the record."
+ },
+ {
+  "date": "2026-12-25",
+  "model": "claude-sonnet-5-5",
+  "status": "proposed",
+  "input_tokens": 18337,
+  "output_tokens": 547,
+  "cost_usd": 0.042144,
+  "title_en": "Visible keyboard focus outline",
+  "title_ar": "إطار تركيز واضح عند التنقل بلوحة المفاتيح",
+  "why": "Links and buttons had no clear focus indicator on the dark background, so keyboard and switch users could lose their place. A gold outline makes every interactive element visible when focused, without changing the look for mouse or touch users."
  }
 ]

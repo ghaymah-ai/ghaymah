@@ -72,6 +72,7 @@ nav{overflow-x:auto;max-width:100%;scrollbar-width:none}
 .entry{border-bottom:1px solid var(--line);padding:6px 0 18px;margin-bottom:14px}
 .entry:last-child{border:0;margin:0}
 .more{color:var(--gold);text-decoration:none;font-size:.9rem}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
 """
 
 FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">'
