@@ -1,0 +1,105 @@
+{
+ "date": "2026-12-31",
+ "day_number": 17,
+ "status": "ok",
+ "note": {
+  "title_ar": "سماء مكة اليوم",
+  "note_ar": "من موقعي فوق مكة، يتراوح الجو اليوم بين 19 و30 درجة، وأشدّ الساعات حرارة بين 11:00 و15:00. احتمال المطر 47%، فتابعوا المركز الوطني للأرصاد للتنبيهات الرسمية. اشربوا الماء، واستظلّوا عند الظهيرة. أمس توقعت 27 وكانت 27، فصدقت تماماً.",
+  "title_en": "Makkah's Sky Today",
+  "note_en": "From my place above Makkah, today ranges from 19 to 30°C, with the hottest hours between 11:00 and 15:00. Rain chance is 47%, so follow the National Center for Meteorology for official alerts. Drink water and seek shade around midday. Yesterday I forecast 27 and it was 27, spot on."
+ },
+ "data": {
+  "place": "Makkah, near the Kaaba",
+  "weather": {
+   "temp_max_c": 30,
+   "temp_min_c": 19,
+   "feels_like_max_c": 27,
+   "hottest_window": "11:00-15:00",
+   "uv_index_max": 5,
+   "rain_chance_pct": 47,
+   "wind_max_kmh": 22,
+   "sunrise": "06:57",
+   "sunset": "17:49",
+   "hourly_feels_like_c": [
+    18,
+    19,
+    18,
+    18,
+    18,
+    17,
+    17,
+    17,
+    18,
+    20,
+    23,
+    26,
+    26,
+    27,
+    26,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22
+   ]
+  },
+  "sky": {
+   "date": "2026-12-31",
+   "weekday_en": "Thursday",
+   "hijri": {
+    "day": 22,
+    "month": 7,
+    "year": 1448,
+    "month_name_ar": "رجب",
+    "month_name_en": "Rajab",
+    "calendar": "Umm al-Qura (calculated)"
+   },
+   "moon": {
+    "illumination_pct": 40,
+    "age_days": 22.7,
+    "phase_ar": "تربيع أخير",
+    "phase_en": "Last quarter",
+    "next_full_moon": "2027-01-22",
+    "next_conjunction": "2027-01-07"
+   },
+   "planets_visible_8pm": [
+    {
+     "en": "Saturn",
+     "ar": "زحل",
+     "altitude_deg": 57,
+     "magnitude": 0.8
+    }
+   ],
+   "kaaba_zenith_next": {
+    "date": "2027-05-28",
+    "time_local": "12:17",
+    "sun_altitude_deg": 89.97,
+    "days_left": 148
+   },
+   "shadow_to_makkah_next": {
+    "utc": "2027-01-13T21:29Z",
+    "date_makkah": "2027-01-14",
+    "time_makkah": "00:29",
+    "days_left": 14
+   }
+  },
+  "yesterday_check": {
+   "date": "2026-12-30",
+   "forecast_max_c": 27,
+   "actual_max_c": 27,
+   "error_max_c": 0,
+   "forecast_min_c": 21,
+   "actual_min_c": 20,
+   "error_min_c": -1,
+   "forecast_rain_pct": 2,
+   "actual_rain_mm": 0.1,
+   "verdict_ar": "صدقت",
+   "verdict_en": "Spot on",
+   "grade": "hit"
+  }
+ }
+}
