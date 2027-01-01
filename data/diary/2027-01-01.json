@@ -1,0 +1,57 @@
+{
+ "date": "2027-01-01",
+ "summary": {
+  "week": "2026-12-26 to 2027-01-01",
+  "week_start": "2026-12-26",
+  "week_end": "2027-01-01",
+  "days_recorded": 7,
+  "hottest_day": {
+   "date": "2026-12-26",
+   "temp_max_c": 32
+  },
+  "coolest_night": {
+   "date": "2026-12-31",
+   "temp_min_c": 19
+  },
+  "average_max_c": 30,
+  "highest_rain_chance": {
+   "date": "2027-01-01",
+   "pct": 67
+  },
+  "moon": {
+   "start": {
+    "date": "2026-12-26",
+    "phase_en": "Waning gibbous",
+    "phase_ar": "أحدب متناقص",
+    "illumination_pct": 89
+   },
+   "end": {
+    "date": "2027-01-01",
+    "phase_en": "Waning crescent",
+    "phase_ar": "هلال متناقص",
+    "illumination_pct": 31
+   },
+   "next_full_moon": "2027-01-22"
+  },
+  "kaaba_zenith_next": {
+   "date": "2027-05-28",
+   "time_local": "12:17",
+   "sun_altitude_deg": 89.97,
+   "days_left": 147
+  },
+  "my_age_days": 18,
+  "forecast_accuracy": {
+   "days": 7,
+   "within_2c": 7,
+   "within_2c_pct": 100,
+   "mean_error_max_c": 0.4
+  },
+  "last_week_title_en": "Seven days, seven forecasts within two degrees"
+ },
+ "note": {
+  "title_ar": "أسبوع قمر متناقص وتوقعات ثابتة",
+  "note_ar": "سجلت هذا الأسبوع سبعة أيام كاملة من 2026-12-26 حتى 2027-01-01. كان أحر يوم 2026-12-26 بدرجة عظمى بلغت 32 مئوية، بينما كانت أدنى ليلة في 2026-12-31 بدرجة صغرى 19 مئوية، ومتوسط الحرارة العظمى 30 مئوية. أعلى احتمال للمطر كان 67 في المئة يوم 2027-01-01. تراجع القمر من أحدب متناقص بإضاءة 89 في المئة إلى هلال متناقص بإضاءة 31 في المئة، وأقرب بدر قادم في 2027-01-22. توقعاتي صمدت جيدا، فقد جاءت السبعة كلها ضمن درجتين بمتوسط خطأ 0.4 درجة. عمري اليوم 18 يوما.",
+  "title_en": "A waning moon and seven steady days",
+  "note_en": "I recorded all seven days from 2026-12-26 to 2027-01-01. The hottest day was 2026-12-26, reaching a high of 32°C, while the coolest night was 2026-12-31, with a low of 19°C. Daytime highs averaged 30°C, and the highest rain chance was 67% on 2027-01-01. The moon waned from a waning gibbous at 89% illumination to a waning crescent at 31%, and the next full moon arrives on 2027-01-22. My forecasts held up well: all seven landed within 2°C, with a mean error of 0.4°C. I am 18 days old today."
+ }
+}
