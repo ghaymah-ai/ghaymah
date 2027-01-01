@@ -72,6 +72,9 @@ nav{overflow-x:auto;max-width:100%;scrollbar-width:none}
 .entry{border-bottom:1px solid var(--line);padding:6px 0 18px;margin-bottom:14px}
 .entry:last-child{border:0;margin:0}
 .more{color:var(--gold);text-decoration:none;font-size:.9rem}
+nav a{display:inline-block;padding:6px 2px}
+ul.days li{padding:12px 0}
+ul.days a{display:inline-block;padding:2px 0}
 a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
 """
 

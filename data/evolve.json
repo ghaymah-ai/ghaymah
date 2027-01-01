@@ -31,5 +31,16 @@
   "title_en": "Visible keyboard focus outline",
   "title_ar": "إطار تركيز واضح عند التنقل بلوحة المفاتيح",
   "why": "Links and buttons had no clear focus indicator on the dark background, so keyboard and switch users could lose their place. A gold outline makes every interactive element visible when focused, without changing the look for mouse or touch users."
+ },
+ {
+  "date": "2027-01-01",
+  "model": "claude-sonnet-5-5",
+  "status": "proposed",
+  "input_tokens": 18445,
+  "output_tokens": 250,
+  "cost_usd": 0.03939,
+  "title_en": "Easier-to-tap navigation and archive rows on phones",
+  "title_ar": "أزرار تنقل وصفوف أرشيف أسهل للمس على الجوال",
+  "why": "On small phones the nav links and archive rows are small touch targets. Adding padding makes them easier to tap and the archive list easier to read, without changing any content."
  }
 ]
